@@ -1,0 +1,13 @@
+word,after,means
+CG,,change
+FOOD,,group
+BEVERAGES,,group
+OTHERS,BEVERAGES,group
+OTHERS,SERVICE,tax
+DU,,total
+DUE,,total
+Qty Amount,,total
+AMOUNT,,row above
+Dasar Pengenaan Pajak,,subtotal
+Tax Total,,tax
+TX1,,tax

@@ -1,0 +1,332 @@
+id,amount,read,reading_is,photo_says
+validation-006,products,39000 52000 52000,wrong,"The first bread costs 19,000: a white line hides the 1"
+validation-016,products,20000 20000,wrong,"One product of 20,000. The line below repeats it"
+validation-033,paid,57500,right,"50,000 with a gift card and 7,500 in cash"
+validation-034,paid,283338,right,"Visa 283,338"
+validation-047,subtotal,0,missing,"ITEMS :1 42,000"
+validation-068,products,13000 26000,wrong,"13,000 is the price of one, not a product"
+validation-086,products,26000,right,"One lemonade, 26,000"
+validation-092,products,309 20000,wrong,CHARGE TA 909
+validation-092,subtotal,20309,wrong,"20,909"
+validation-093,products,19182 138182,wrong,"CHICKEN ROYAL 18,182"
+validation-093,tax,15436,wrong,"15,636"
+validation-094,paid,80100,right,"Gift card 80,100"
+validation-096,products,13636,right,"Choco Cheese 13,636"
+test-000,total,0,missing,TOTAL (Qty 2.00 60.000
+test-005,tax,0,missing,PB-1 10% 2.818
+test-012,products,120000,right,"BLUS WANITA 120,000"
+test-014,paid,300000,right,"Coupon 100,000 and cash 200,000"
+test-014,products,20000 25000 30000 35000 55000 65000,wrong,"RedVelvet Cheese 38,000"
+test-017,products,14000 25000 38000,missing,"Cheese Croquette 14,000"
+test-026,products,8000 65000 65000,right,"Teh Tawar, 2 of 4,000"
+test-029,paid,0,missing,"BCA EDC [145,900]"
+test-030,products,,missing,"Kupon 3 28,636"
+test-036,change,0,missing,"60,000"
+test-039,paid,3412800,wrong,"3,112,800"
+test-039,products,777600 780000 972000 975000 1555200 1944000,wrong,The prices after the discount came in as other products
+test-047,products,18000 18000 45000 45000,wrong,The codes came in as other products
+test-047,subtotal,63000,wrong,"63,000 is the total"
+test-047,total,3,wrong,"63,000. The 3 is the number of items"
+test-050,tax,0,missing,"PB1 1,773"
+test-051,tax,0,missing,"30,365"
+test-058,paid,100000,right,"100,000, printed twice"
+test-095,paid,62000,right,"62,000"
+test-095,change,201,right,201
+test-096,subtotal,0,missing,"ITEMS :1 41,000"
+train-005,paid,261333,right,"Coupon 100,000 and card 161,333"
+train-033,products,3200 3600 8000 9000,right,"8,000 and 9,000 with 40% off each"
+train-041,total,45000,wrong,"DUE 44,999. The 45,000 is the cash"
+train-049,subtotal,0,missing,"ITEMS :1 29,000"
+test-056,paid,11001,wrong,"10,000. The 1,001 is the change"
+test-056,change,0,missing,"CG 1,001"
+test-066,tax,10000,wrong,"3,636. The 10.000 is the rate"
+test-070,total,0,missing,"DU 1,565,938"
+test-071,subtotal,198000,right,198000
+test-071,total,0,missing,"Only Sub Total, 198000"
+test-074,products,32000 32000 64000 85000 129000 214000,wrong,The totals of drinks and food came in as products
+test-076,paid,0,missing,CASH 110000
+test-091,discount,39000,wrong,There is no discount. They are the cash and the change
+test-091,total,0,missing,"TL 21,000"
+test-091,paid,0,missing,"30,000"
+test-091,change,0,missing,"9,000"
+test-091,products,6000 15000 21000,wrong,The total came in as a product
+train-001,total,0,missing,"DUE 580,965"
+train-019,tax,142.35,wrong,"142,358"
+train-019,total,0,missing,"DU 1,565,938"
+train-025,paid,26000,wrong,"20,000. The 6,000 is the change"
+train-025,change,0,missing,"CG 6,000"
+train-027,paid,170000,wrong,"100,000. The 70,000 is the change"
+train-027,change,0,missing,"CG 70,000"
+train-030,subtotal,8102,wrong,"8,182"
+train-030,tax,0,missing,AMOUNT 818
+train-030,products,8102,wrong,"8,182"
+train-036,products,20000 85000 320000,missing,"The second dish of 85,000"
+train-037,paid,14500,wrong,"14,000. The 500 is the change"
+train-037,change,0,missing,CG 500
+train-040,products,40000 48000,wrong,"68,000"
+train-050,paid,67000,wrong,"50,000. The 17,000 is the change"
+train-050,change,0,missing,"CG 17,000"
+train-053,subtotal,4,wrong,"36,000. The 4 is the number of pieces"
+train-053,total,0,missing,"36,000"
+train-053,paid,72000,wrong,"36,000, printed twice"
+train-054,tax,0,missing,"F.Rest 10% 2,636"
+validation-008,discount,7800,right,"40% off, 7,800, already taken"
+validation-029,total,30000,right,"No total printed. 50000 paid, 20000 back"
+validation-049,total,81400,right,"No total printed. 74.000 and 7.400 of tax, 81.400 in cash"
+validation-055,discount,60000,right,BCA PAY takes off 60.000
+validation-090,discount,70000,wrong,The promo pays the ticket. It takes nothing off the total
+test-009,total,36000,right,"No total printed. 50000 paid, 14000 back"
+test-012,subtotal,120000,right,The same line is the total
+test-018,subtotal,156000,right,156000
+test-031,discount,85500,right,"One of the two dishes is free, 85,500"
+test-033,discount,67000,right,"One dish is free, 67,000"
+test-037,total,20000,right,20.000
+test-057,total,42000,right,"No total printed. 20,000 and 22,000, 42,000 in cash"
+test-061,discount,13000,right,"2,600, 3,200 and 7,200 already taken"
+test-092,subtotal,240000,right,The same line is the total
+train-020,discount,11550,right,"7,800, 2,100 and 1,650 already taken"
+train-035,total,289000,right,"No total printed. 300000 paid, 11000 back"
+train-052,total,30000,right,"No total printed. 30000 paid, nothing back"
+train-062,subtotal,3600000,right,The same line is the total
+train-063,discount,6900,right,"2,300, 2,200 and 2,400 already taken"
+train-077,products,17100 22400 78600,missing,"A bag of 1 rupiah, with 1 rupiah off"
+train-079,paid,25000,right,"Shop card 25,000"
+train-081,paid,36000,right,"36,000"
+train-064,subtotal,262000,right,"262,000. The same line is the total"
+train-064,total,0,missing,"Amount 262,000"
+train-086,tax,0,missing,Tax Total 2.060
+train-088,subtotal,50039,wrong,"TOTAL 45,490, before tax"
+train-088,total,45490,wrong,"Netto 50,039"
+train-102,paid,30000,wrong,"50,000"
+train-103,total,0,missing,"DU 1,096,040"
+train-116,tax,0,missing,"PB1 2,727"
+train-124,total,0,missing,"DU 1,092,542"
+train-134,products,23000 25000,wrong,The first coffee costs 29.000
+train-140,change,0,missing,"11,000"
+train-082,discount,23000,wrong,"The voucher of 23,000 is how it was paid. It takes nothing off"
+train-087,products,,missing,"DEPT02 24,000"
+train-098,subtotal,0,missing,"HARGA JUAL 25,900"
+train-099,products,22000 23000,right,"The bubbles, 3,000, are already in the 23,000"
+train-113,total,22000,right,"No total printed. One product of 22,000 and 22,000 in cash"
+train-117,subtotal,60000,right,Sub Total 60000
+train-122,total,24500,right,"No total printed. 100,000 paid, 75,500 back"
+train-132,paid,0,missing,"TOTAL BAYAR 117,999"
+train-135,total,55834,wrong,"The amount due is 55,800, rounded from 55,834"
+train-137,paid,0,missing,"TOTAL BAYAR 88,000"
+train-149,products,581 600 640 750 800 1220 1250 1400 1400 5811 6000 6400 8000 9300 12200 14000,wrong,"Two discounts say 1,260 and 790. The difference, 50 rupiah, looks like rounding"
+train-150,tax,22000,wrong,"P.Rest 10 % 2,000. The 20,000 is what it is charged on"
+train-153,total,57000,right,"57,000"
+train-156,products,11700 39000,right,"39,000 and its discount of 11,700"
+train-162,discount,16200,right,"4,200, 8,400 and 3,600 already taken"
+train-167,products,18600,wrong,"18,000"
+train-171,paid,100000,right,"JOOX 100,000"
+train-172,subtotal,0,missing,"ITEMS :1 40,000"
+train-173,discount,38500,right,"10% off, 38,500"
+train-175,discount,25000,right,"SODEXO takes off 25,000"
+train-175,paid,82000,wrong,"50,000. The 32,000 is the change"
+train-175,change,0,missing,"CG 32,000"
+train-180,products,12000 13000 14000 16000,wrong,"It took the price of one: 13,000 for 26,000, 14,000 for 42,000, 12,000 for 36,000 and 16,000 for 32,000"
+train-191,subtotal,30273,wrong,"HARGA JUAL 33,500. The 30,273 is what the tax is charged on"
+train-191,tax,3027,right,"PPN 3,027"
+train-193,subtotal,1376500,right,"1,376,500. The same line is the total"
+train-193,total,0,missing,"Amount 1,376,500"
+train-194,subtotal,705000,right,"705,000. The same line is the total"
+train-194,total,0,missing,"Amount 705,000"
+train-197,paid,100000,right,"100,000 in cash, 26,000 back"
+train-199,products,74700 74700 74700 74700 164700,wrong,"164,700, 74,700 and 74,700. It read the last two twice"
+train-203,tax,0,missing,"PB 1, 21,636"
+train-214,tax,0,missing,"TAX 10%, 5,300"
+train-219,discount,5471,right,"5,471, already taken"
+train-231,discount,37000,right,"29,200 and 7,800, already taken"
+train-232,products,10000 30000 40000 45000 99000 378000 522000,wrong,"BEVERAGE 40,000 and FOOD 522,000 are the sums of each group"
+train-235,products,240 630 800 2400 3120 6300 8000 8600 39800,right,Four products and their five discounts
+train-241,paid,50500,wrong,"A coupon of 50,000. The 500 is what is left of it"
+train-241,change,0,missing,Sisa Bayar 500
+train-250,subtotal,15000,right,Sub Total 15000
+train-259,subtotal,15000,right,Sub Total 15000
+train-030,tax,810,wrong,"818. The difference, 8 rupiah, looks like rounding"
+train-264,products,12000 20000 20000 32000 39000 39000 64000 72000 73000 293000,wrong,"BEVERAGE 39,000 and FOOD 293,000 are the sums of each group"
+train-266,total,0,missing,"DU 1,241,790"
+train-270,products,,missing,"DEPT01 22,000"
+train-271,subtotal,0,right,"No subtotal printed. 36,000 is the total"
+train-272,total,14500,wrong,"16,500"
+train-278,products,14000 14000 17000,right,"The bubbles, 3,000, are already in the 17,000"
+train-279,products,7000 7000 15000,right,"The soup, 7,000, was taken back"
+train-290,discount,0,right,No discount printed
+train-290,tax,9818,right,"Pajak Resto 9,818"
+train-295,products,8636 8636,missing,TakeAway Charge 909
+train-297,paid,27300,wrong,"BIAYA TAMBAHAN 27,300 is an extra charge"
+train-300,tax,0,missing,"PB1 10%, 6,546"
+train-302,service,29200,right,"29,200"
+train-322,paid,42500,wrong,"40,500. It added the change"
+train-322,change,0,missing,"2,000"
+train-327,tax,0,missing,"INC(+) 3,600"
+train-327,paid,39600,wrong,"Payment 0. The 39,600 is what is left to pay"
+train-331,tax,0,missing,"PJR 4,909"
+train-332,products,250 250 595 1301 5000 5000 11900 15000 26019,right,Five products and their four discounts
+train-333,products,54000,right,"TMP KpK, three of 18,000"
+train-333,subtotal,0,right,No subtotal printed
+train-338,total,22000,right,"No total printed. One product of 22,000 and 22,000 in cash"
+train-345,tax,0,missing,"PB-1 10%, 2,818"
+train-351,tax,34500,wrong,"P.Rest 10 % 3,137. The 31,363 is what it is charged on"
+train-352,tax,0,missing,"Tax Total 5,150"
+train-363,products,62727,wrong,"52,727"
+train-363,total,0,missing,"GRAND TOTAL 58,000"
+train-364,discount,100000,wrong,"The voucher of 100,000 is part of the payment"
+train-376,products,14900 23900 28900 39900 47000,wrong,"16,800, 28,800, 39,800, 47,000 and 23,800. They add up to 156,200"
+train-376,service,0,missing,"S CHARGE 5.50%, 8,591"
+train-376,total,0,missing,"DUE 181,271"
+train-377,subtotal,0,missing,"ITEMS :1 40,000"
+train-386,products,10000 30000 40000 95000 189000 315000 389000 988000,wrong,"BEVERAGE 40,000 and FOOD 988,000 are the sums of each group"
+train-388,total,0,missing,"553,200. Its name is in the shade"
+train-390,subtotal,0,missing,"ITEMS :1 42,000"
+train-392,subtotal,4,wrong,"30,000. The 4 is the number of pieces"
+train-392,total,0,missing,"30,000"
+train-392,paid,30000,wrong,"50,000 in cash, 20,000 back"
+train-397,tax,0,missing,"PB 1, 17,136"
+train-402,products,225000 225000,wrong,"One product of 225,000. ST is the subtotal"
+train-402,subtotal,0,missing,"ST 225,000"
+train-407,products,2400 5400 8000 9000 18000 30000,right,Three products and their three discounts
+train-413,products,1000 4000 10000 20000 40000 200000,wrong,"It read the price of one, 20,000, 1,000 and 4,000, as three products more"
+train-413,subtotal,0,missing,"TA1 250,000"
+train-413,tax,0,missing,"TX1 25,000"
+train-413,paid,325000,wrong,"300,000. The 25,000 is the change"
+train-413,change,0,missing,"CG 25,000"
+train-415,paid,28000,right,"OTHER2, another way to pay, 28,000"
+train-424,change,0,missing,"15,000"
+train-429,products,32000 32000 85000 99000 184000,wrong,"BEVERAGE 32,000 and FOOD 184,000 are the sums of each group"
+train-433,total,0,missing,"GRAND TOTAL 125,000"
+train-436,discount,6818,right,"15% off, 6,818, already taken"
+train-443,change,0,missing,"5,000"
+train-453,products,,missing,"Kupon 13, 49,091"
+train-454,products,2500 2500 40000,wrong,"12,500, 12,500 and 20,000. A white line hides the first digits, and the wrong ones also add up to 45,000"
+train-460,total,11000,right,No total printed. Sub Total 11000 and 11000 in cash
+train-464,total,0,missing,"GRAND TOTAL 54,000"
+train-465,subtotal,0,missing,"TAXABLE1 48,000"
+train-465,tax,53160,wrong,"5,160. The 48,000 is what it is charged on"
+train-465,total,0,missing,"BFWD 56,760"
+train-465,paid,0,right,No payment printed. HOLD is a bill that is still open
+train-468,total,167000,right,"No total printed. 167,000 in cash"
+train-471,paid,70000,wrong,"50,000. The second JOOX, 20,000, is the change"
+train-471,change,0,missing,"20,000"
+train-472,discount,1,right,DISKON (1)
+train-472,subtotal,0,missing,"HARGA JUAL 3,100"
+train-472,tax,0,missing,PPN 282
+train-474,tax,0,missing,"Incl. 10%, 2,955"
+train-475,total,0,missing,"DU 1,096,040"
+train-477,paid,124000,wrong,"100,000. The 24,000 is the change"
+train-477,change,0,missing,"CG 24,000"
+train-478,tax,0,missing,"Ppd 10%, 21,000"
+train-479,discount,201192,right,"174,950 and 26,242, already taken"
+train-479,products,349900,wrong,"498,608. The 349,900 is the price of one"
+train-482,change,0,missing,"CG 8,000"
+train-482,paid,58000,wrong,"50,000. The 8,000 is the change"
+train-488,subtotal,63000,right,"Jumlah 63,000"
+train-490,change,0,right,Kembali 0000
+train-490,paid,250000,right,Tunai 250.000
+train-490,total,250000,right,Total 250.000
+train-495,products,,missing,"AQUA BOTOL 5,455"
+train-495,tax,100002,wrong,546. The 10.000% was read as money
+train-500,total,70000,right,"GRAND TOTAL 70,000"
+train-502,discount,4650,right,"DISC ITEM -30%, -4,650"
+train-503,products,13635 22727,right,22727 and 13635. The 36362 is their sum
+train-503,subtotal,0,missing,MDSE ST 36362
+train-503,tax,39998,wrong,"PB 1, 3636. The 36362 is what it is charged on"
+train-505,products,2400 2400 2400 2400 2550 2700 3000 5700 8000 8000 8000 8000 8500 9000 10000 19000,right,Each product with its 30% discount below it
+train-509,tax,0,missing,"TX1 4,909"
+train-518,change,0,missing,"CG 51,000"
+train-518,paid,151000,wrong,"100,000. The 51,000 is the change"
+train-524,total,28000,right,No total printed. 28.000 in cash
+train-527,products,28000 50000 71000 102000 132000 165000 168000,missing,"OPEN KITCHEN 78,000"
+train-527,total,0,missing,"DUE 777,840"
+train-541,subtotal,30000,right,Sub Total 30000
+train-553,subtotal,15000,right,Sub Total 15000
+train-555,total,90000,right,3 Total 90.000
+train-556,discount,7802,wrong,"3,901. The two discounts under the products were added again"
+train-556,tax,-1236,wrong,"PPN (1,236). The bracket was read as a minus"
+train-560,change,0,missing,"CG 48,000"
+train-560,paid,148000,wrong,"100,000. The 48,000 is the change"
+train-564,tax,0,missing,"PB1 10%, AMOUNT 3,273"
+train-567,products,1950 2700 2700 2700 6500 9000 9000 9000 9450 11400 12000 31500 38000 40000,right,Each product with its 30% discount below it
+train-572,total,15000,right,No total printed. Sub Total 15000 and 15000 in cash
+train-583,subtotal,72500,right,"SUB-TOTAL 72,500.00"
+train-583,total,0,right,"No total printed, only SUB-TOTAL"
+train-592,discount,0,right,No discount printed. PB 1 is the tax
+train-592,tax,4955,right,"PB 1, 4.955"
+train-596,change,0,missing,"Change 60,000"
+train-598,subtotal,0,missing,"HARGA JUAL 23,400"
+train-607,discount,100000,wrong,"No discount. The 100,000 is a voucher used to pay"
+train-613,tax,0,missing,"PHR 10%, 25,908"
+train-616,change,3200,right,"KEMBALI 3.200, at the edge of the photo"
+train-616,subtotal,0,missing,DPP 51.636
+train-618,total,0,missing,"GRAND TOTAL 45,901"
+train-623,total,0,missing,"DUE 441,350"
+train-631,total,50500,wrong,58.500
+train-633,discount,0,missing,"Beverage 50%, 20,000"
+train-633,total,0,missing,"DUE 68,500"
+train-634,subtotal,0,missing,"ITEMS :1, 42,000"
+train-635,products,10000 12000 12000 12000 12000 14000 14000 15000 20000,wrong,"The 10,000 is the price of one RED VELVET"
+train-640,subtotal,44545.45,right,"44,545.45"
+train-649,subtotal,81818,right,"SUB. TOTAL 81,818"
+train-651,paid,10000,right,"ELEVENIA 10,000"
+train-652,products,15000,missing,TakeAway Charge 909
+train-661,discount,100000,wrong,"No discount. The 100,000 is a voucher used to pay"
+train-664,discount,4500,right,"DISC ITEM -20%, -2,200 and -2,300"
+train-668,total,0,missing,"GRAND TOTAL 94,999"
+train-670,products,39835,wrong,"The 38,835 is the litres. The sale is 200.000"
+train-670,total,200000,right,Total 200.000
+validation-094,tax,7280,right,"OTHERS 7.280, 10% of the subtotal and the service"
+train-361,tax,25637,right,"Others 25.637, 10% of the subtotal and the service"
+train-614,tax,18357,right,"Others 18.357, 10% of the subtotal and the service"
+train-674,total,0,missing,"DU 1,241,790"
+train-675,change,0,missing,"Change 5,000"
+train-676,subtotal,0,missing,GT 22.000
+train-682,total,15000,right,No total printed. 15000 in cash
+train-683,total,102000,right,No total printed. Sub Total 102000 and 102000 in cash
+train-685,paid,39500,right,"Kupon 10,000 and T-CASH 29,500"
+train-692,discount,2727,right,"-15% DISC., -2,727"
+train-692,subtotal,18182,right,"Subtotal 18,182, before the discount"
+train-692,tax,1546,right,"PAJAK 10%, 1,546"
+train-694,total,250000,right,Total 250.000
+train-695,total,20000,right,"No total printed. 20,000 in cash"
+train-699,total,85000,right,No total printed. 85000 in cash
+train-710,discount,20000,wrong,"No discount. The 20,000 is a voucher used to pay"
+train-711,tax,0,missing,"Tax 10%, 99,322"
+train-711,total,0,missing,"DU 1,092,542"
+train-716,products,3000 97000,wrong,"99,000 and 1,000. The two wrong ones also add up to 100,000"
+train-719,subtotal,44545.45,right,"44,545.45"
+train-730,tax,0,missing,"Pajak 2.500, with the P covered"
+train-730,total,0,missing,"Total 27.500, with the first letters covered"
+train-734,discount,50000,wrong,"No discount. The 50,000 is a gift voucher used to pay"
+train-734,products,33000 50000,wrong,"Only the 50,000. The 33,000 is from another receipt, behind"
+train-734,tax,0,missing,"PB1 5,375"
+train-742,change,0,missing,"CG 14,002"
+train-742,paid,114002,wrong,"100,000. The 14,002 is the change"
+train-743,tax,67620,wrong,"67,628"
+train-748,paid,0,missing,"Debit Card 127,678"
+train-748,products,1200 2300 2700 2700 3500 5200 6200 6700 7500 8600 9500 11400 13500 14200 15230 16600 44710,wrong,"One of the 13,500 is missing, and 15,232 is a discount"
+train-748,subtotal,127670,wrong,"127,678"
+train-748,total,127670,wrong,"127,678"
+train-749,subtotal,100000,right,"Sub total 100,000"
+train-755,subtotal,0,missing,"ITEMS :1, 42,000"
+train-770,subtotal,67000,right,Sub Total 67000
+train-774,service,0,missing,"Ser 5%, 7.500"
+train-777,discount,0,right,"DISC MANDIRI 250,000-, kept as a line among the products"
+train-777,products,42000 42000 50000 84000 98000 98000 190000 250000 364000 364000,right,"The nine products and the discount of 250,000"
+train-777,tax,141172,wrong,"141,192"
+train-777,total,0,missing,"DU 1,303,112"
+train-779,tax,0,missing,"PB1 10%, AMOUNT 1,363"
+train-783,paid,50000,right,CASH 50.000
+train-783,total,50000,right,TOTAL 50.000
+train-787,products,240 742 1489 2190 2400 2590 2740 3350 3350 3890 6760 7420 14894 21900 25900 27400 33500 33500 38900 67600,right,Each product with its 10% discount below it
+train-788,change,0,missing,"CG 82,000"
+train-788,paid,282000,wrong,"200,000. The 82,000 is the change"
+train-788,tax,0,missing,"TX1 10,727"
+train-791,total,385000,right,"TL 385,000"
+train-793,total,20,wrong,20.000. It was copied with a space and only the 20 was taken
+train-167,subtotal,5400,wrong,"12,600. The 5,400 is the discount"
+train-424,subtotal,0,missing,"ITEMS :1, 35,000"
+train-479,products,498608,right,"498,608, with both discounts already taken"
+train-527,discount,0,missing,"DISC ULTAH 143,200-"
+train-793,change,30,wrong,30.000. It was copied with a space and only the 30 was taken
+train-793,paid,50,wrong,50.000. It was copied with a space and only the 50 was taken

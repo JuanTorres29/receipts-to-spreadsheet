@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1,000 photos of receipts, one sheet that adds up</title>
+<meta name="description" content="Real receipts photographed by hand, read, checked with their own sums and turned into a spreadsheet.">
+<style>
+/*FONTS*/
+:root {
+  color-scheme: light;
+  --page: #f6f7f8; --surface: #ffffff; --ink: #191919; --ink-2: #5f6368; --line: #e4e6e8; --axis: #c2c5c8;
+  --now: #257de0; --less: #858b91; --warn: #c2410c; --focus: #1757ac; --tip: #191919; --tip-ink: #ffffff; --tip-2: #c4c7ca;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0e0f10; --surface: #191919; --ink: #efefef; --ink-2: #a3a6a9; --line: #303234; --axis: #4a4d50;
+    --now: #338ced; --less: #8d9297; --warn: #e67339; --focus: #84b9f3; --tip: #efefef; --tip-ink: #191919; --tip-2: #55595d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.5 "IBM Plex Sans", system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; }
+h1, h2, h3, p, table, fieldset, legend, ul, dl, dd { margin: 0; padding: 0; }
+h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 18px; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+.sub { color: var(--ink-2); }
+.top { margin-bottom: 24px; } .top .sub { margin-top: 6px; max-width: 78ch; text-wrap: pretty; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.panel { background: var(--surface); border-radius: 12px; padding: 24px; min-width: 0; box-shadow: 0 0 0 1px var(--line); }
+.wide { grid-column: 1 / -1; }
+.head { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.head p { margin-top: 2px; font-size: 14px; max-width: 74ch; }
+.swap { flex: none; font: inherit; font-size: 13px; font-weight: 500; color: var(--ink-2); background: none; border: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); padding: 4px 10px; cursor: pointer; }
+.swap:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--axis); }
+.swap[hidden] { display: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.note { margin-top: 16px; font-size: 14px; color: var(--ink-2); max-width: 68ch; }
+
+/* Where each photo went */
+.split { display: flex; gap: 2px; list-style: none; padding: 0; }
+.split li { flex: var(--n) 1 0; min-width: 0; }
+.split .fill { height: 36px; background: var(--c); }
+.split li:first-child .fill { border-radius: 4px 0 0 4px; } .split li:last-child .fill { border-radius: 0 4px 4px 0; }
+.split .is { padding: 10px 0 0; white-space: nowrap; }
+.split b { display: block; font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.split .what { font-weight: 500; font-size: 14px; } .split .money { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Try a receipt */
+.strips { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-bottom: 24px; }
+.strip { border: 0; min-width: 0; }
+.strip legend { font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
+.strip div { display: flex; gap: 8px; overflow-x: auto; padding: 4px; margin: -4px; scrollbar-width: thin; }
+.strip label { position: relative; flex: none; cursor: pointer; }
+.strip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.strip img { display: block; width: 42px; height: 58px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+.strip label:hover img { box-shadow: 0 0 0 1px var(--axis); }
+.strip input:checked + img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.strip input:focus-visible + img { outline: 2px solid var(--focus); outline-offset: 5px; }
+.try { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.shot { background: var(--page); border-radius: 8px; overflow: hidden; height: 600px; cursor: zoom-in; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: contain; transition: scale .2s; }
+.shot.near img { scale: 2; }
+.verdict { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.verdict .mark { flex: none; width: 24px; height: 24px; color: var(--c); }
+.verdict strong { font-size: 20px; line-height: 1.25; font-weight: 600; }
+.verdict .swap { margin-left: auto; }
+.reading { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+.reading td { padding: 3px 12px 3px 0; border-top: 1px solid var(--line); height: 34px; }
+.reading td:first-child { width: 118px; color: var(--ink-2); }
+.reading tbody + tbody tr:first-child td { border-top-color: var(--axis); }
+.reading td:last-child { padding-right: 0; width: 118px; }
+.reading .said { overflow-wrap: anywhere; }
+.reading .known { font-weight: 500; color: var(--ink); }
+.reading select { font: inherit; font-size: 14px; color: var(--ink); background: var(--page); border: 0; border-radius: 5px; padding: 3px 4px; margin-left: -4px; width: 100%; cursor: pointer; }
+.reading select.strange { box-shadow: inset 0 0 0 1.5px var(--warn); }
+.reading input { width: 100%; font: inherit; font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--page); border: 0; border-radius: 5px; padding: 3px 8px; }
+.reading input:hover { box-shadow: inset 0 0 0 1px var(--axis); }
+.reading input.changed { box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 600; }
+.sums { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 8px; font-size: 14px; }
+.sums li { display: grid; grid-template-columns: 18px 100px minmax(0, 1fr); gap: 8px; align-items: start; }
+.sums .mark { width: 18px; height: 18px; margin-top: 1px; color: var(--c); } .sums b { font-weight: 500; }
+.sums span { font-variant-numeric: tabular-nums; color: var(--ink-2); } .sums .bad span { color: var(--ink); }
+
+/* Bars */
+.bars { display: grid; gap: 2px; list-style: none; padding: 0; }
+.bars li { display: grid; grid-template-columns: minmax(0, var(--names, 15em)) minmax(0, 1fr); align-items: center; gap: 12px; padding: 5px 6px; margin: 0 -6px; border-radius: 6px; }
+.bars li:hover, .bars li:focus-visible { background: color-mix(in srgb, var(--now) 8%, transparent); }
+.bars .name { font-size: 14px; line-height: 1.3; }
+.bars .track { position: relative; height: 20px; margin-right: 44px; }
+.bars .bar { position: absolute; left: 0; top: 3px; height: 14px; background: var(--c, var(--now)); border-radius: 0 4px 4px 0; min-width: 2px; }
+.bars .val { position: absolute; top: 0; line-height: 20px; padding-left: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+
+/* What the checks change */
+.stages { display: grid; gap: 10px; list-style: none; padding: 0; }
+.stages li { padding: 8px 6px; margin: 0 -6px; border-radius: 6px; }
+.stages li:hover, .stages li:focus-visible { background: color-mix(in srgb, var(--now) 8%, transparent); }
+.stages .name { font-size: 14px; font-weight: 500; }
+.stages .stack { display: flex; gap: 2px; height: 20px; margin: 6px 0 5px; }
+.stages .stack span { flex: var(--n) 1 0; min-width: 3px; background: var(--c); }
+.stages .stack span:last-child { border-radius: 0 4px 4px 0; }
+.stages .keys { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.stages i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+.stages b { font-weight: 500; color: var(--ink); }
+
+/* The same photo twice */
+.twins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.twins figure { margin: 0; } .twins img { display: block; width: 100%; height: 260px; object-fit: cover; border-radius: 6px; background: var(--page); }
+.twins figcaption { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+
+/* Tables */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { font-weight: 500; color: var(--ink-2); text-align: left; font-size: 13px; }
+.table th, .table td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table th:last-child, .table td:last-child { padding-right: 0; } .table tr:last-child td { border-bottom: 0; }
+.terms td, .terms th { padding-top: 6px; padding-bottom: 6px; } .terms th:nth-child(2), .terms td:nth-child(2) { text-align: left; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 48px; align-items: start; }
+.misread td { width: 50%; overflow-wrap: anywhere; }
+.preview td:last-child, .preview th:last-child { text-align: left; padding-left: 24px; }
+a.swap { text-decoration: none; }
+.scroll { overflow-x: auto; }
+
+footer { margin-top: 24px; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; }
+footer a { color: inherit; }
+
+.tip { position: fixed; z-index: 5; pointer-events: none; background: var(--tip); color: var(--tip-ink); border-radius: 8px; padding: 9px 12px; font-size: 13px; line-height: 1.45; max-width: 280px; opacity: 0; transition: opacity .1s; }
+.tip.on { opacity: 1; }
+.tip .t { color: var(--tip-2); margin-bottom: 2px; }
+.tip .r { display: flex; align-items: baseline; gap: 8px; } .tip .r b { font-weight: 600; font-variant-numeric: tabular-nums; } .tip .r span { color: var(--tip-2); }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .try, .pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .shot { height: 460px; }
+}
+@media (max-width: 560px) {
+  main { padding: 24px 16px 40px; }
+  .panel { padding: 18px 16px; }
+  h1 { font-size: 24px; }
+  .split { display: grid; gap: 14px; }
+  .split li { display: grid; grid-template-columns: 1fr; }
+  .split .fill { height: 12px; width: calc(var(--n) / var(--all) * 100%); min-width: 4px; border-radius: 0 4px 4px 0 !important; }
+  .split .is { padding: 6px 0 0; }
+  .split b { display: inline; font-size: 20px; } .split .what { margin-left: 6px; } .split .money { display: block; }
+  .reading td:first-child { width: 84px; } .reading td:last-child { width: 104px; }
+  .sums li { grid-template-columns: 18px minmax(0, 1fr); } .sums span { grid-column: 2; }
+  .bars li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>1,000 photos of receipts, one sheet that adds up</h1>
+    <p class="sub">Receipts from shops and restaurants, photographed by hand. Each one is read and its sums are checked. If they don't work, it gets a second look, closer. What adds up goes in the sheet. The rest waits for a person, with the reason written down.</p>
+  </header>
+  <div class="grid">
+    <section class="panel wide" id="places"></section>
+    <section class="panel wide" id="try"></section>
+    <section class="panel wide" id="sheet"></section>
+    <section class="panel" id="stages"></section>
+    <section class="panel" id="words"></section>
+    <section class="panel" id="reasons"></section>
+    <section class="panel" id="twins"></section>
+    <section class="panel wide" id="blind"></section>
+  </div>
+  <footer>
+    <span>Photos: <a href="https://github.com/clovaai/cord">CORD</a>, by NAVER CLOVA, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, resized. Its authors had already blurred names and addresses.</span>
+    <span>Python and one HTML file. Built by Juan Torres.</span>
+  </footer>
+</main>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+/*CHECK*/
+const D = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const count = (n) => Math.round(n).toLocaleString("en-GB");
+const rp = (n) => `Rp ${n >= 1e6 ? `${(n / 1e6).toFixed(1)} million` : count(n)}`;
+const pct = (n, d = 0) => `${(n * 100).toFixed(d)}%`;
+
+// Every label goes in as text, never as HTML.
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "style") node.style.cssText = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null && v !== false) node.setAttribute(k, v === true ? "" : v);
+  }
+  node.append(...children.filter((c) => c !== null && c !== undefined));
+  return node;
+}
+const MARKS = { ok: "M7 12.5l3.4 3.4L17.5 8.6", bad: "M12 6.8v6.4M12 16.6v.1" };
+function mark(kind) {
+  const art = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", class: "mark", fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" })) art.setAttribute(k, v);
+  const ring = document.createElementNS(art.namespaceURI, "circle"), line = document.createElementNS(art.namespaceURI, "path");
+  for (const [k, v] of Object.entries({ cx: 12, cy: 12, r: 10 })) ring.setAttribute(k, v);
+  line.setAttribute("d", MARKS[kind]);
+  art.append(ring, line);
+  return art;
+}
+
+const tip = $("tip");
+function showTip(x, y, title, lines) {
+  tip.replaceChildren(el("div", { class: "t" }, title), ...lines.map(([value, label]) => el("div", { class: "r" }, el("b", {}, value), el("span", {}, label))));
+  tip.classList.add("on");
+  const box = tip.getBoundingClientRect();
+  tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - box.width - 8))}px`;
+  tip.style.top = `${y - box.height - 12 < 8 ? y + 18 : y - box.height - 12}px`;
+}
+const hideTip = () => tip.classList.remove("on");
+function hover(node, title, lines) {
+  node.addEventListener("pointermove", (e) => showTip(e.clientX, e.clientY, title, lines));
+  node.addEventListener("pointerleave", hideTip);
+  node.addEventListener("focus", () => { const b = node.getBoundingClientRect(); showTip(b.left + 40, b.top, title, lines); });
+  node.addEventListener("blur", hideTip);
+  return node;
+}
+addEventListener("scroll", hideTip, { passive: true });
+
+const head = (title, sub, button) => el("div", { class: "head" }, el("div", {}, el("h2", {}, title), sub ? el("p", { class: "sub" }, sub) : null), button);
+const asTable = new Set();
+function panel(id, title, sub, chart, table) {
+  const host = $(id);
+  const draw = () => {
+    const on = asTable.has(id);
+    const button = table ? el("button", { class: "swap", type: "button", "aria-pressed": String(on), onclick: () => { on ? asTable.delete(id) : asTable.add(id); draw(); host.querySelector(".swap").focus(); } }, on ? "Chart" : "Table") : null;
+    host.replaceChildren(head(title, sub, button));
+    on ? host.append(el("div", { class: "scroll" }, table())) : chart(host);
+  };
+  draw();
+}
+function grid(names, rows) {
+  return el("table", { class: "table" },
+    el("thead", {}, el("tr", {}, ...names.map((h, i) => el("th", { scope: "col", class: i ? "num" : "" }, h)))),
+    el("tbody", {}, ...rows.map((r) => el("tr", {}, ...r.map((c, i) => el("td", { class: i ? "num" : "" }, c))))));
+}
+
+const COLOR = { sheet: "var(--now)", person: "var(--warn)", repeat: "var(--less)" };
+const PLACE = { sheet: "In the sheet", person: "For a person", repeat: "Already in" };
+
+function places() {
+  const all = D.places.reduce((a, p) => a + p.photos, 0);
+  panel("places", "Every photo ends in one place", null, (host) => host.append(
+    el("ul", { class: "split", style: `--all:${all}` }, ...D.places.map((p) => el("li", { style: `--n:${p.photos};--c:${COLOR[p.place]}` },
+      el("div", { class: "fill" }), el("div", { class: "is" }, el("b", {}, count(p.photos)), el("span", { class: "what" }, PLACE[p.place]), el("div", { class: "money" }, rp(p.money)))))),
+    el("p", { class: "note" }, `${D.places.map((p) => count(p.photos)).join(" + ")} = ${count(all)}. If a photo were missing or counted twice, the sheet wouldn't be built.`)),
+  () => grid(["Place", "Photos", "Total, rupiah"], [...D.places.map((p) => [PLACE[p.place], count(p.photos), count(p.money)]), ["All", count(all), count(D.places.reduce((a, p) => a + p.money, 0))]]));
+}
+
+/* Pick a receipt, see what was read and change it. */
+const KIND = { group: "Group total", subtotal: "Subtotal", discount: "Discount", service: "Service", tax: "Tax", rounding: "Rounding", total: "Total", paid: "Paid", change: "Change", count: "Count" };
+function explain({ amounts: a, works, how, net }) {
+  const lines = [], n = count, is = (value, goal, name) => Math.round(value) === Math.round(goal) ? `the ${name}` : `rounded to ${n(goal)}, the ${name}`;
+  if ("products" in works) {
+    const [goal, name] = how.products;
+    lines.push([works.products, "Products", `add up to ${n(net)}, ${works.products ? is(net, goal, name) : `but the ${name} says ${n(goal)}`}`]);
+  }
+  if ("sums" in works) {
+    const { base, off, way } = how.sums, tax = a.tax ?? 0, rounding = a.rounding ?? 0, but = `but the total says ${n(a.total)}`;
+    const steps = [n(base), off && way !== "discount inside" ? `− ${n(off)}` : "", a.service ? `+ ${n(a.service)}` : "", tax && way !== "tax inside" ? `+ ${n(tax)}` : "", rounding ? `${rounding < 0 ? "−" : "+"} ${n(Math.abs(rounding))}` : ""].filter(Boolean);
+    const gives = base - (way === "discount inside" ? 0 : off) + (a.service ?? 0) + rounding + (way === "tax inside" ? 0 : tax);
+    const inside = way === "tax inside" ? `, with the tax of ${n(tax)} inside` : way === "discount inside" ? `, with the discount of ${n(off)} already taken` : "";
+    lines.push([works.sums, "Subtotal", `${steps.length > 1 ? `${steps.join(" ")} = ${n(gives)}` : n(base)}, ${works.sums ? is(gives, a.total, "total") + inside : but}`]);
+  }
+  if ("payment" in works) {
+    const due = a.paid - (a.change ?? 0);
+    lines.push([works.payment, "Payment", `${a.change ? `${n(a.paid)} − ${n(a.change)} = ${n(due)}` : n(due)}, ${works.payment ? is(due, a.total, "total") : `but the total says ${n(a.total)}`}`]);
+  }
+  return lines;
+}
+function tryOut() {
+  let now = D.receipts[0], reading;
+  const shot = el("div", { class: "shot" }), sheet = el("div"), verdict = el("div", { class: "verdict", "aria-live": "polite" }), sums = el("ul", { class: "sums" });
+  const undo = el("button", { class: "swap", type: "button", onclick: () => open(now) }, "Undo");
+  const kinds = [];
+  const paint = () => {
+    const r = check(reading), ok = r.reasons.length === 0;
+    const changed = JSON.stringify(reading) !== JSON.stringify(now.reading);
+    verdict.style.setProperty("--c", ok ? COLOR.sheet : COLOR.person);
+    verdict.replaceChildren(mark(ok ? "ok" : "bad"), el("strong", {}, ok ? "Goes in the sheet" : "Waits for a person"), undo);
+    undo.hidden = !changed;
+    kinds.forEach((cell, i) => {
+      const kind = r.kinds[i];
+      if (cell.tagName === "SELECT") cell.classList.toggle("strange", kind === "strange");
+      else cell.textContent = KIND[kind] ?? "–";
+    });
+    const lines = explain(r).map(([good, name, text]) => el("li", { class: good ? "ok" : "bad", style: `--c:${good ? COLOR.sheet : COLOR.person}` }, mark(good ? "ok" : "bad"), el("b", {}, name), el("span", {}, text)));
+    for (const reason of r.reasons.filter((x) => /^(No total|Unknown row|Nothing)/.test(x))) lines.push(el("li", { class: "bad", style: `--c:${COLOR.person}` }, mark("bad"), el("b", {}, reason.startsWith("Unknown") ? "Row" : "Total"), el("span", {}, reason.startsWith("Unknown") ? `nobody has said what ${reason.slice(13)} is` : reason)));
+    sums.replaceChildren(...lines);
+  };
+  const amount = (row, first, name) => {
+    const input = el("input", { value: row.amount, inputmode: "decimal", autocomplete: "off", spellcheck: "false", "aria-label": `Amount of ${name}` });
+    input.addEventListener("input", () => { row.amount = input.value; input.classList.toggle("changed", input.value !== first); paint(); });
+    return el("td", {}, input);
+  };
+  function open(receipt) {
+    now = receipt; reading = structuredClone(receipt.reading); kinds.length = 0;
+    const known = check(reading).kinds;
+    shot.replaceChildren(el("img", { src: receipt.photo, alt: `Photo of receipt ${receipt.number}` }));
+    const products = reading.products.map((p) => el("tr", {}, el("td", {}, `${p.quantity || 1} ×`), el("td", { class: "said" }, p.name || "–"), amount(p, p.amount, p.name || "a product")));
+    const rows = reading.rows.map((r, i) => {
+      const cell = el("td");
+      if (known[i] === "strange") {
+        const pick = el("select", { "aria-label": `What is ${r.label}?`, onchange: () => { r.kind = pick.value || undefined; paint(); } },
+          el("option", { value: "" }, "Unknown"), ...Object.entries(KIND).filter(([k]) => k !== "count").map(([k, name]) => el("option", { value: k }, name)));
+        cell.append(pick); kinds.push(pick);
+      } else kinds.push(cell);
+      return el("tr", {}, cell, el("td", { class: "said" }, r.label || "–"), amount(r, r.amount, r.label || "a row"));
+    });
+    sheet.replaceChildren(el("table", { class: "reading" }, el("tbody", {}, ...products), el("tbody", {}, ...rows)));
+    paint();
+  }
+  const strip = (place, text) => {
+    const list = D.receipts.filter((r) => r.place === place);
+    return list.length ? el("fieldset", { class: "strip" }, el("legend", {}, text), el("div", {}, ...list.map((r) => el("label", {},
+      el("input", { type: "radio", name: "receipt", checked: r === now, "aria-label": `Receipt ${r.number}`, onchange: () => open(r) }), el("img", { src: r.photo, alt: "", width: 42, height: 58 }))))) : null;
+  };
+  $("try").replaceChildren(
+    head("One wrong digit, and the sums notice", "Open one that waits for a person, find the right number in the photo and type it in. Or break one that is already in the sheet."),
+    el("div", { class: "strips" }, strip("person", "For a person"), strip("sheet", "In the sheet")),
+    el("div", { class: "try" }, shot, el("div", {}, verdict, sheet, sums)));
+  shot.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const box = shot.getBoundingClientRect();
+    shot.classList.add("near");
+    shot.firstChild.style.transformOrigin = `${(e.clientX - box.left) / box.width * 100}% ${(e.clientY - box.top) / box.height * 100}%`;
+  });
+  shot.addEventListener("pointerleave", () => shot.classList.remove("near"));
+  open(now);
+}
+
+function sheet() {
+  const columns = ["subtotal", "discount", "service", "tax", "total", "paid", "change"], last = D.rows[D.rows.length - 1].number;
+  const table = grid(["Photo", ...columns.map((k) => KIND[k]), "Confirmed by"], D.rows.map((r) => [r.number, ...columns.map((k) => r[k] ? count(r[k]) : ""), r.by]));
+  table.classList.add("preview");
+  $("sheet").replaceChildren(
+    head("The sheet that comes out", "One row per receipt, one row per product, and the photo each number came from.", el("a", { class: "swap", href: "../receipts.xlsx", download: true }, "Excel file")),
+    el("div", { class: "scroll" }, table));
+}
+
+function bars(list, names) {
+  const max = Math.max(...list.map((x) => x.value));
+  return el("ul", { class: "bars", style: `--names:${names}` }, ...list.map(({ name, value, color, tips }) => {
+    const at = `${value / max * 100}%`;
+    return hover(el("li", { tabindex: 0, style: `--c:${color}` }, el("span", { class: "name" }, name),
+      el("span", { class: "track" }, el("span", { class: "bar", style: `width:${at}` }), el("span", { class: "val", style: `left:${at}` }, count(value)))), name, tips);
+  }));
+}
+
+const PARTS = [["error", "with an error", "var(--ink)"], ["right", "right", COLOR.sheet], ["waiting", "for a person", COLOR.person]];
+function stages() {
+  const s = D.stages, last = s[s.length - 1];
+  panel("stages", `Without the sums, ${count(s[0].error)} receipts go in with an error. With them, ${count(last.error)}`,
+    `On the ${count(D.measured)} receipts that were not used to write the rules. What waits for a person goes from ${count(s[1].waiting)} to ${count(last.waiting)}.`,
+    (host) => host.append(el("ul", { class: "stages" }, ...s.map((x) => {
+      const parts = PARTS.filter(([k]) => x[k]);
+      return hover(el("li", { tabindex: 0 }, el("div", { class: "name" }, x.name),
+        el("div", { class: "stack" }, ...parts.map(([k, , color]) => el("span", { style: `--n:${x[k]};--c:${color}` }))),
+        el("div", { class: "keys" }, ...parts.map(([k, text, color]) => el("span", {}, el("i", { style: `--c:${color}` }), el("b", {}, count(x[k])), ` ${text}`)))),
+      x.name, parts.map(([k, text]) => [pct(x[k] / D.measured, 1), text]));
+    })), el("p", { class: "note" }, `Of the last ${count(last.error)}, ${count(last.wrong)} have a wrong amount. In the others, something printed was left out, such as the subtotal.`)),
+    () => grid(["", "With an error", "Right", "For a person"], s.map((x) => [x.name, count(x.error), count(x.right), count(x.waiting)])));
+}
+
+function words() {
+  const table = grid(["On the receipt", "It means", "Receipts"], D.words.map((w) => [w.after ? `${w.word}, below ${w.after}` : w.word, KIND[w.means] ?? "The same as the row above", count(w.photos)]));
+  table.classList.add("terms");
+  $("words").replaceChildren(
+    head(`${count(D.words.length)} labels explained once, ${count(D.freed)} receipts through`, "Each till prints its own. A person says what a label means, and it works for every receipt that has it. Some have more than one."),
+    table);
+}
+
+function reasons() {
+  const list = D.reasons.map((x) => ({ name: x.name, value: x.photos, color: "var(--warn)", tips: [[count(x.photos), "photos"]] }));
+  panel("reasons", "Why a photo waits for a person", "Some have more than one reason.",
+    (host) => host.append(bars(list, "16em")),
+    () => grid(["Reason", "Photos"], D.reasons.map((x) => [x.name, count(x.photos)])));
+}
+
+function twins() {
+  const { photos, money } = D.places.find((p) => p.place === "repeat");
+  $("twins").replaceChildren(
+    head(`${count(photos)} photos were already there`, `The same photo, saved again. Counted twice, they would add ${rp(money)}. Only ${count(D.same_file)} of the files are identical, so they are found by what the photo shows.`),
+    el("div", { class: "twins" }, ...D.pair.map((p) => el("figure", {}, el("img", { src: p.photo, alt: "" }), el("figcaption", {}, `Photo ${p.number}`)))));
+}
+
+function blind() {
+  const b = D.blind;
+  $("blind").replaceChildren(
+    head("What the sums can't see", "A wrong name or quantity doesn't break a sum. Compared with what people wrote down for each photo:"),
+    el("div", { class: "pair" },
+      el("div", {}, grid(["In the sheet", "Right"], [["Product names, letter by letter", b.names], ["Quantities", b.quantities]].map(([name, [ok, all]]) => [name, `${count(ok)} of ${count(all)}`])),
+        el("p", { class: "note" }, "If names matter, they are matched with the list of products the shop sells.")),
+      el("table", { class: "table misread" },
+        el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "On the receipt"), el("th", { scope: "col" }, "In the sheet"))),
+        el("tbody", {}, ...D.misread.map((names) => el("tr", {}, ...names.map((name) => el("td", {}, name))))))));
+}
+
+places(); tryOut(); sheet(); stages(); words(); reasons(); twins(); blind();
+</script>
+</body>
+</html>
